@@ -1,53 +1,46 @@
 class Solution {
 public:
     bool wordPattern(string pattern, string s) {
-        unordered_map<char, string> m1; // character -> word
-        unordered_map<string, char> m2; // word -> character
-        int k = 0;
-        int word_cnt = 0;
-        
-        for (int i = 0; i < s.size(); i++) {
-            // Skip leading spaces
-            if (s[i] == ' ') continue;
-            
-            std::string str = "";
-            // Extract the current word
-            while (i < s.size() && s[i] != ' ') {
-                str += s[i];
-                i++;
-            }
-            // Adjust pointer because the loop step will increment `i`
-            i--; 
-            
-            word_cnt++;
-            
-            // If words exceed pattern length, return false
-            if (k >= pattern.size()) {
-                return false;
-            }
-            
-            char c = pattern[k];
-            
-            // Check if character already maps to a different word
-            if (m1.find(c) != m1.end() && m1[c] != str) {
-                return false;
-            }
-            // Check if word already maps to a different character
-            if (m2.find(str) != m2.end() && m2[str] != c) {
-                return false;
-            }
-            
-            // Establish bidirectional mapping
-            m1[c] = str;
-            m2[str] = c;
-            k++;
-        }
-        
-        // Ensure total words equal pattern length
-        if (word_cnt != pattern.size()) {
+        unordered_map <char,string> cs;
+        unordered_map <string,char> sc;
+
+        //extracting each word using stringstrem
+
+        stringstream ss (s);
+        string w;
+
+        vector<string> words; //stores all the words
+
+        // '>>' is an extractor oprerator 
+
+        while (ss >> w)
+        {
+            words.push_back(w);
+        } 
+
+        if (pattern.size()!=words.size())
+        {
             return false;
         }
-        
+
+        for (int i =0; i< pattern.size(); i++)
+        {
+            char ch= pattern [i];
+            string wordmapped= words[i];
+
+            if ((cs.find(ch)!=cs.end())&& (cs[ch]!=wordmapped))
+            {
+                return false;
+            }
+            if (sc.count(wordmapped) && sc[wordmapped]!=ch)
+            {
+                return false;
+            }
+
+            cs[ch]=wordmapped;
+            sc[wordmapped]=ch;
+        }
         return true;
+
     }
 };
