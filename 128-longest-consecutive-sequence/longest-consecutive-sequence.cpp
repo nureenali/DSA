@@ -5,12 +5,12 @@ public:
 
         int longest = 0;
 
-        for (int num : st) {
+        for (int i : st) {
 
             // Start of a sequence
-            if (st.find(num - 1) == st.end()) {
+            if (st.find(i - 1) == st.end()) {
 
-                int current = num;
+                int current = i;
                 int length = 1;
 
                 while (st.find(current + 1) != st.end()) {
