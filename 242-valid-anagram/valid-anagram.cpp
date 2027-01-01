@@ -12,13 +12,10 @@ public:
         for (char c : t) {
             freq2[c]++;
         }
-        int flag = 0;
-        for (auto it : freq) {
-            char key = it.first;
 
-            if (freq.find(key) == freq2.end()) {
-                return false;
-            }
+        for (auto it : freq) {
+
+            char key = it.first;
 
             if (freq[key] != freq2[key]) {
                 return false;
